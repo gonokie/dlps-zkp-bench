@@ -1,0 +1,80 @@
+[
+  {
+    "id": "VULN-01",
+    "name": "BN254 Field Wrap-Around Inflation",
+    "severity": "CRITICAL",
+    "description": "Missing 64-bit range checks allow spending 1,000,000 from a 100 balance via Change = p - 999,900.",
+    "vuln_constraints": 2974,
+    "hard_constraints": 3169,
+    "constraint_delta": 195,
+    "exploit_forged_on_vuln": true,
+    "blocked_on_hardened": true,
+    "audit_elapsed_ms": 244.981,
+    "verdict": "PASS (Exploit Confirmed on Vuln, Blocked on Hardened)"
+  },
+  {
+    "id": "VULN-02",
+    "name": "Non-Binary Merkle Path Selector Forgery",
+    "severity": "HIGH",
+    "description": "Linear mux without AssertIsBoolean allows b=2 to forge algebraic leaf/sibling preimages for a valid root.",
+    "vuln_constraints": 665,
+    "hard_constraints": 666,
+    "constraint_delta": 1,
+    "exploit_forged_on_vuln": true,
+    "blocked_on_hardened": true,
+    "audit_elapsed_ms": 68.297,
+    "verdict": "PASS (Exploit Confirmed on Vuln, Blocked on Hardened)"
+  },
+  {
+    "id": "VULN-03",
+    "name": "Unbound Nullifier Salt (Double-Spend Replay)",
+    "severity": "CRITICAL",
+    "description": "Decoupling nullifier randomness from the committed note allows minting unbounded fresh nullifiers.",
+    "vuln_constraints": 1652,
+    "hard_constraints": 1653,
+    "constraint_delta": 1,
+    "exploit_forged_on_vuln": true,
+    "blocked_on_hardened": true,
+    "audit_elapsed_ms": 149.666,
+    "verdict": "PASS (Exploit Confirmed on Vuln, Blocked on Hardened)"
+  },
+  {
+    "id": "VULN-04",
+    "name": "Sanctions Non-Membership Off-By-One",
+    "severity": "HIGH",
+    "description": "Non-strict inequality (id \u003e= lowID) allows a sanctioned boundary ID (500) to pass compliance.",
+    "vuln_constraints": 130,
+    "hard_constraints": 130,
+    "constraint_delta": 0,
+    "exploit_forged_on_vuln": true,
+    "blocked_on_hardened": true,
+    "audit_elapsed_ms": 20.505,
+    "verdict": "PASS (Exploit Confirmed on Vuln, Blocked on Hardened)"
+  },
+  {
+    "id": "VULN-05",
+    "name": "Unconstrained Dummy Cover Flag Cap Bypass",
+    "severity": "HIGH",
+    "description": "Dummy cover tx skips per-epoch cap enforcement without asserting TransferAmount == 0.",
+    "vuln_constraints": 132,
+    "hard_constraints": 134,
+    "constraint_delta": 2,
+    "exploit_forged_on_vuln": true,
+    "blocked_on_hardened": true,
+    "audit_elapsed_ms": 20.569,
+    "verdict": "PASS (Exploit Confirmed on Vuln, Blocked on Hardened)"
+  },
+  {
+    "id": "VULN-06",
+    "name": "Detached Supervisory Audit Payload Binding",
+    "severity": "CRITICAL",
+    "description": "Audit ciphertext encrypts an unconstrained witness (100) while committing real spend (950,000).",
+    "vuln_constraints": 1057,
+    "hard_constraints": 1058,
+    "constraint_delta": 1,
+    "exploit_forged_on_vuln": true,
+    "blocked_on_hardened": true,
+    "audit_elapsed_ms": 106.247,
+    "verdict": "PASS (Exploit Confirmed on Vuln, Blocked on Hardened)"
+  }
+]

@@ -1,0 +1,4 @@
+scenario,label,captured_packets,unique_txs,wire_bytes_std,originator_gossip_acc,value_tier_acc,value_tier_baseline,hub_identification_auroc
+plaintext_4n,Plaintext Baseline (4n),479,120,6.85,1.0,1.0,0.3917,1.0
+groth16_naive_4n,Groth16 Naive Shielded (4n),319,80,141.56,1.0,1.0,0.3875,0.7247
+groth16_hardened_4n,Groth16 Hardened Shaped (4n),384,96,0.76,0.3,0.2875,0.3875,0.5882

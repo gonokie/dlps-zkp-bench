@@ -1,0 +1,35 @@
+[
+  {
+    "scenario": "plaintext_4n",
+    "label": "Plaintext Baseline (4n)",
+    "captured_packets": 479,
+    "unique_txs": 120,
+    "wire_bytes_std": 6.85,
+    "originator_gossip_acc": 1.0,
+    "value_tier_acc": 1.0,
+    "value_tier_baseline": 0.3917,
+    "hub_identification_auroc": 1.0
+  },
+  {
+    "scenario": "groth16_naive_4n",
+    "label": "Groth16 Naive Shielded (4n)",
+    "captured_packets": 319,
+    "unique_txs": 80,
+    "wire_bytes_std": 141.56,
+    "originator_gossip_acc": 1.0,
+    "value_tier_acc": 1.0,
+    "value_tier_baseline": 0.3875,
+    "hub_identification_auroc": 0.7247
+  },
+  {
+    "scenario": "groth16_hardened_4n",
+    "label": "Groth16 Hardened Shaped (4n)",
+    "captured_packets": 384,
+    "unique_txs": 96,
+    "wire_bytes_std": 0.76,
+    "originator_gossip_acc": 0.3,
+    "value_tier_acc": 0.2875,
+    "value_tier_baseline": 0.3875,
+    "hub_identification_auroc": 0.5882
+  }
+]
