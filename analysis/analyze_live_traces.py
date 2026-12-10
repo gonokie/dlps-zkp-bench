@@ -14,7 +14,7 @@ import json
 import pathlib
 import numpy as np
 
-ROOT = pathlib.Path("/Users/puntd/Dev/phd/dlps-zkp-bench")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def aggregate_tx_observations(obs_list):

@@ -17,7 +17,7 @@ SAGE = "#3b7a57"
 INK = "#1b2733"
 RULE = "#d5dde5"
 
-ROOT = pathlib.Path("/Users/puntd/Dev/phd/dlps-zkp-bench")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIG = ROOT / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 

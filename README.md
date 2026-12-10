@@ -1,5 +1,10 @@
 # dlps-zkp-bench
 
+[![CI](https://github.com/gonokie/dlps-zkp-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/gonokie/dlps-zkp-bench/actions/workflows/ci.yml)
+[![Go 1.24](https://img.shields.io/badge/Go-1.24-00ADD8?logo=go)](https://go.dev/)
+[![gnark v0.12](https://img.shields.io/badge/gnark-v0.12.0%20BN254-1f3a5f)](https://github.com/Consensys/gnark)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A multi-node permissioned settlement testbed, **ZKP-extended DLPS stage-level bottleneck profiler**, **live gossip/metadata-leakage attack suite**, and **6-class automated Groth16 differential constraint auditor** built in Go (`gnark v0.12.0` on BN254) and pure NumPy/Matplotlib.
 
 Designed as a companion systems-engineering and empirical-security platform alongside [zk-selective-compliance](https://github.com/gonokie/zk-selective-compliance).

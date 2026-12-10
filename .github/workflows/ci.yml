@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  go-tests:
+    name: Multi-Node Cluster & 6-Class ZKP Auditor Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+      - name: Run all Go cluster, nullifier, DLPS & 6-class fuzzer tests
+        run: go test -v ./...
+
+  python-analysis:
+    name: Live Trace Privacy Attack & Plot Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install NumPy and Matplotlib
+        run: pip install numpy matplotlib
+      - name: Run live trace attacks and regenerate figures
+        run: |
+          python3 analysis/analyze_live_traces.py
+          python3 analysis/plot_dlps.py
