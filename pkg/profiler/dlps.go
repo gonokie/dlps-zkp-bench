@@ -1,8 +1,10 @@
 package profiler
 
 import (
+	"crypto/rand"
+	"encoding/binary"
 	"fmt"
-	"math/rand"
+	"math/big"
 	"sort"
 	"sync"
 	"time"
@@ -10,6 +12,24 @@ import (
 	"github.com/gonokie/dlps-zkp-bench/pkg/ledger"
 	"github.com/gonokie/dlps-zkp-bench/pkg/zk"
 )
+
+func secureIntn(n int) int {
+	if n <= 1 {
+		return 0
+	}
+	v, err := rand.Int(rand.Reader, big.NewInt(int64(n)))
+	if err != nil {
+		return 0
+	}
+	return int(v.Int64())
+}
+
+func secureFloat64() float64 {
+	var b [8]byte
+	_, _ = rand.Read(b[:])
+	// Convert 53 random bits into a uniform float in [0.0, 1.0)
+	return float64(binary.BigEndian.Uint64(b[:])>>11) / (1 << 53)
+}
 
 // RunConfig configures one live DLPS multi-node cluster benchmark scenario.
 type RunConfig struct {
@@ -84,7 +104,6 @@ func RunScenario(cfg RunConfig) (DLPSReport, []ledger.TxStageMetrics, []ledger.S
 	}
 	defer cluster.Shutdown()
 
-	rng := rand.New(rand.NewSource(20261210))
 	numDummy := int(float64(cfg.NumRealTxs) * cfg.DummyRate)
 	totalTxs := cfg.NumRealTxs + numDummy
 
@@ -104,41 +123,41 @@ func RunScenario(cfg RunConfig) (DLPSReport, []ledger.TxStageMetrics, []ledger.S
 		isDummy := i >= cfg.NumRealTxs
 		// Core-periphery distribution: institutions 0..3 are Tier-1 hubs
 		var sIdx, sTier int
-		r := rng.Float64()
+		r := secureFloat64()
 		if r < 0.50 {
-			sIdx = rng.Intn(4)
+			sIdx = secureIntn(4)
 			sTier = 0
 		} else if r < 0.82 {
-			sIdx = 4 + rng.Intn(6)
+			sIdx = 4 + secureIntn(6)
 			sTier = 1
 		} else {
-			sIdx = 10 + rng.Intn(cfg.NumInstitutions-10)
+			sIdx = 10 + secureIntn(cfg.NumInstitutions-10)
 			sTier = 2
 		}
-		rIdx := rng.Intn(cfg.NumInstitutions)
+		rIdx := secureIntn(cfg.NumInstitutions)
 		for rIdx == sIdx {
-			rIdx = rng.Intn(cfg.NumInstitutions)
+			rIdx = secureIntn(cfg.NumInstitutions)
 		}
 
 		// Value tier correlated with Tier-1 institutional hub size
 		var vTier int
 		var amt uint64
-		vr := rng.Float64()
+		vr := secureFloat64()
 		if sTier == 0 {
 			if vr < 0.15 {
-				vTier, amt = 0, uint64(25_000+rng.Intn(60_000))
+				vTier, amt = 0, uint64(25_000+secureIntn(60_000))
 			} else if vr < 0.45 {
-				vTier, amt = 1, uint64(120_000+rng.Intn(300_000))
+				vTier, amt = 1, uint64(120_000+secureIntn(300_000))
 			} else {
-				vTier, amt = 2, uint64(550_000+rng.Intn(400_000))
+				vTier, amt = 2, uint64(550_000+secureIntn(400_000))
 			}
 		} else {
 			if vr < 0.65 {
-				vTier, amt = 0, uint64(15_000+rng.Intn(70_000))
+				vTier, amt = 0, uint64(15_000+secureIntn(70_000))
 			} else if vr < 0.90 {
-				vTier, amt = 1, uint64(110_000+rng.Intn(280_000))
+				vTier, amt = 1, uint64(110_000+secureIntn(280_000))
 			} else {
-				vTier, amt = 2, uint64(520_000+rng.Intn(350_000))
+				vTier, amt = 2, uint64(520_000+secureIntn(350_000))
 			}
 		}
 		if isDummy {
@@ -158,8 +177,11 @@ func RunScenario(cfg RunConfig) (DLPSReport, []ledger.TxStageMetrics, []ledger.S
 		})
 	}
 
-	// Shuffle dummy txs smoothly into stream
-	rng.Shuffle(len(jobs), func(i, j int) { jobs[i], jobs[j] = jobs[j], jobs[i] })
+	// Fisher-Yates shuffle with CSPRNG to interleave dummy cover txs uniformly
+	for i := len(jobs) - 1; i > 0; i-- {
+		k := secureIntn(i + 1)
+		jobs[i], jobs[k] = jobs[k], jobs[i]
+	}
 
 	var metricsMu sync.Mutex
 	allMetrics := make([]ledger.TxStageMetrics, 0, totalTxs)
@@ -236,7 +258,7 @@ func RunScenario(cfg RunConfig) (DLPSReport, []ledger.TxStageMetrics, []ledger.S
 			//   - Hardened Shaped randomizes entry validator relay across the cluster!
 			entryNode := j.homeVal
 			if cfg.PrivacyMode == ledger.ModeHardenedShaped {
-				entryNode = rand.Intn(cfg.NumValidators)
+				entryNode = secureIntn(cfg.NumValidators)
 			}
 
 			tr := cluster.RegisterTx(txID, j.homeVal, j.senderTier, j.valTier, j.isDummy)

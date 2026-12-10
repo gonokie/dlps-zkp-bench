@@ -2,17 +2,29 @@ package ledger
 
 import (
 	"bufio"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"math/rand"
+	"math/big"
 	"net"
 	"sync"
 	"time"
 
 	"github.com/gonokie/dlps-zkp-bench/pkg/zk"
 )
+
+func secureRandIntn(n int) int {
+	if n <= 1 {
+		return 0
+	}
+	v, err := rand.Int(rand.Reader, big.NewInt(int64(n)))
+	if err != nil {
+		return 0
+	}
+	return int(v.Int64())
+}
 
 // ValidatorNode is a network validator that receives transactions over TCP or in-memory net.Conn pipes,
 // verifies Groth16/PLONK proofs, enforces nullifier double-spend protection, relays over
@@ -207,7 +219,7 @@ func (n *ValidatorNode) processTx(env *TxEnvelope, wireBytes int) {
 			peer := peerNode
 			go func() {
 				// Emulate realistic WAN/inter-bank link delay jitter
-				jitter := time.Duration(rand.Intn(4)) * time.Millisecond
+				jitter := time.Duration(secureRandIntn(4)) * time.Millisecond
 				time.Sleep(n.LinkRTT + jitter)
 				conn, err := peer.Dial()
 				if err != nil {

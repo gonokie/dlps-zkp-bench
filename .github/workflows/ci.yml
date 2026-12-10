@@ -24,11 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install NumPy and Matplotlib
-        run: pip install numpy matplotlib
+      - name: Install signed system NumPy and Matplotlib packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-numpy python3-matplotlib
       - name: Run live trace attacks and regenerate figures
         run: |
           python3 analysis/analyze_live_traces.py
